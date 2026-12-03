@@ -2,6 +2,7 @@ package com.sis414.sis_414_parcial.service;
 
 import com.sis414.sis_414_parcial.dto.BajaActivoDto;
 import com.sis414.sis_414_parcial.entity.BajaActivo;
+import com.sis414.sis_414_parcial.repository.ActivoFijoRepository;
 import com.sis414.sis_414_parcial.repository.AuxiliarRepository;
 import com.sis414.sis_414_parcial.repository.BajaActivoRepository;
 import com.sis414.sis_414_parcial.repository.GrupoRepository;
@@ -19,6 +20,7 @@ import java.util.List;
 @Service
 public class BajaActivoService {
 
+    private final ActivoFijoRepository activos;
     private final BajaActivoRepository repository;
     private final AuxiliarRepository auxiliarRepository;
     private final GrupoRepository grupoRepository;
@@ -27,7 +29,8 @@ public class BajaActivoService {
     private final ResponsableRepository responsableRepository;
     private final UnidadAdminRepository unidadAdminRepository;
 
-    public BajaActivoService(BajaActivoRepository repository, AuxiliarRepository auxiliarRepository, GrupoRepository grupoRepository, MotivoBajaRepository motivoBajaRepository, OficinaRepository oficinaRepository, ResponsableRepository responsableRepository, UnidadAdminRepository unidadAdminRepository) {
+    public BajaActivoService(ActivoFijoRepository activos, BajaActivoRepository repository, AuxiliarRepository auxiliarRepository, GrupoRepository grupoRepository, MotivoBajaRepository motivoBajaRepository, OficinaRepository oficinaRepository, ResponsableRepository responsableRepository, UnidadAdminRepository unidadAdminRepository) {
+        this.activos = activos;
         this.repository = repository;
         this.auxiliarRepository = auxiliarRepository;
         this.grupoRepository = grupoRepository;
@@ -110,7 +113,13 @@ public class BajaActivoService {
     }
 
     private void apply(BajaActivoDto dto, BajaActivo e) {
-        e.setCodigo(dto.codigo());
+        if (dto.unidadId() == null || dto.codigo() == null)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Indique la unidad y el código del bien");
+        var bien = activos.findByUnidadIdAndCodigo(dto.unidadId(), dto.codigo().strip())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Bien no encontrado"));
+        if (!Integer.valueOf(1).equals(bien.getApiEstado()))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El bien debe estar aprobado para su baja");
+        e.setCodigo(bien.getCodigo());
         e.setCosto(dto.costo());
         e.setDepacuAnt(dto.depacuAnt());
         e.setDescrip(dto.descrip());

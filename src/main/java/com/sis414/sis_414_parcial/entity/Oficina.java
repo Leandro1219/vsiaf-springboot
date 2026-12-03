@@ -70,4 +70,17 @@ public class Oficina {
 
     public UnidadAdmin getUnidad() { return unidad; }
     public void setUnidad(UnidadAdmin unidad) { this.unidad = unidad; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.texto("OFICINA.ENTIDAD", entidadCodigo, 4, false);
+        FormatoDbf.texto("OFICINA.UNIDAD", unidadCodigo, 5, false);
+        FormatoDbf.numero("OFICINA.CODOFIC", codOfic, 4, 0);
+        FormatoDbf.texto("OFICINA.NOMOFIC", nomOfic, 65, false);
+        FormatoDbf.texto("OFICINA.OBSERV", observ, 0, false);
+        FormatoDbf.fecha("OFICINA.FEULT", feult);
+        FormatoDbf.texto("OFICINA.USUAR", usuar, 8, false);
+        FormatoDbf.numero("OFICINA.API_ESTADO", apiEstado, 1, 0);
+    }
 }

@@ -3,6 +3,7 @@ package com.sis414.sis_414_parcial.service;
 import com.sis414.sis_414_parcial.dto.DepartamentoDto;
 import com.sis414.sis_414_parcial.entity.Departamento;
 import com.sis414.sis_414_parcial.repository.DepartamentoRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,7 +19,7 @@ public class DepartamentoService {
 
     @Transactional(readOnly = true)
     public List<DepartamentoDto> findAll() {
-        return repository.findAll().stream()
+        return repository.findAll(Sort.by("codigo")).stream()
                 .filter(d -> DepartamentosBolivia.valido(d.getDescripcion()))
                 .map(this::toDto).toList();
     }

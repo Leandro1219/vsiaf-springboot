@@ -8,8 +8,8 @@ public record NuevoResponsableRequest(
         @Schema(description = "Nombre del responsable", example = "JUAN PEREZ") String nomResp,
         @Schema(description = "Cargo", example = "ENCARGADO") String cargo,
         @Schema(description = "Observación opcional", example = "Responsable del inventario") String observ,
-        @Schema(description = "CI: entre 8 y 20 dígitos numéricos", example = "12345678") String ci,
+        @Schema(description = "CI: entre 6 y 20 dígitos numéricos", example = "12345678") String ci,
         @Schema(description = "ID de la oficina existente", example = "1") Long oficinaId,
         @Schema(description = "ID de Expedido obtenido de GET /api/departamentos", example = "1") Long departamentoExpId,
-        @Schema(description = "Usuario de prueba opcional", example = "demo") String usuar
+        @Schema(description = "Campo anterior opcional. El alta utiliza el usuario del contexto", example = "demo") String usuar
 ) {}

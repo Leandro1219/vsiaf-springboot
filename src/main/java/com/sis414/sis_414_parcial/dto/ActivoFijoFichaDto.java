@@ -25,5 +25,5 @@ public record ActivoFijoFichaDto(
         Boolean depreciar,
         Boolean actualizar,
         String situacion,
-        CalculoActivoDto calculo
+        CalculoActivoDto calculo, String impedimentoAprobacion
 ) {}

@@ -201,4 +201,32 @@ public class ActivoFijo {
 
     public OrganismoFin getOrganismoFin() { return organismoFin; }
     public void setOrganismoFin(OrganismoFin organismoFin) { this.organismoFin = organismoFin; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.texto("ACTUAL.CODIGO", codigo, 15, false);
+        FormatoDbf.numero("ACTUAL.VIDAUTIL", vidaUtil, 6, 2);
+        FormatoDbf.texto("ACTUAL.DESCRIP", descrip, 150, false);
+        FormatoDbf.numero("ACTUAL.COSTO", costo, 15, 2);
+        FormatoDbf.numero("ACTUAL.DEPACU", depacu, 15, 2);
+        FormatoDbf.numero("ACTUAL.MES", mes, 2, 0);
+        FormatoDbf.numero("ACTUAL.ANO", ano, 4, 0);
+        FormatoDbf.numero("ACTUAL.DIA", dia, 2, 0);
+        FormatoDbf.texto("ACTUAL.OBSERV", observ, 0, false);
+        FormatoDbf.numero("ACTUAL.DIA_ANT", diaAnt, 2, 0);
+        FormatoDbf.numero("ACTUAL.MES_ANT", mesAnt, 2, 0);
+        FormatoDbf.numero("ACTUAL.ANO_ANT", anoAnt, 4, 0);
+        FormatoDbf.numero("ACTUAL.VUT_ANT", vutAnt, 3, 0);
+        FormatoDbf.numero("ACTUAL.COSTO_ANT", costoAnt, 15, 2);
+        FormatoDbf.texto("ACTUAL.COD_RUBE", codRube, 15, false);
+        FormatoDbf.texto("ACTUAL.NRO_CONV", nroConv, 10, false);
+        FormatoDbf.fecha("ACTUAL.FEULT", feult);
+        FormatoDbf.texto("ACTUAL.USUAR", usuar, 8, false);
+        FormatoDbf.numero("ACTUAL.API_ESTADO", apiEstado, 1, 0);
+        FormatoDbf.texto("ACTUAL.CODIGOSEC", codigoSec, 15, false);
+        FormatoDbf.texto("ACTUAL.BANDERAS", banderas, 12, false);
+        FormatoDbf.fecha("ACTUAL.FEC_MOD", fecMod);
+        FormatoDbf.texto("ACTUAL.USU_MOD", usuMod, 8, false);
+    }
 }

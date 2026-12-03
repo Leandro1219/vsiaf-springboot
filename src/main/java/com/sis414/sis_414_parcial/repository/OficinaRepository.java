@@ -6,10 +6,18 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
+
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface OficinaRepository extends JpaRepository<Oficina, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select o from Oficina o where o.id = :id")
+    Optional<Oficina> bloquearParaAltaResponsable(@Param("id") Long id);
+
     // LEFT JOIN: las oficinas creadas sin unidad_id son validas. Para datos
     // anteriores a la correccion se permite recuperar ENTIDAD/UNIDAD por FK.
     @Query("""

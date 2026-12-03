@@ -35,4 +35,13 @@ public class OrganismoFin {
 
     public String getSigla() { return sigla; }
     public void setSigla(String sigla) { this.sigla = sigla; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("ORGANISMO_FIN.GESTION", gestion, 4, 0);
+        FormatoDbf.texto("ORGANISMO_FIN.OF", codigo, 3, false);
+        FormatoDbf.texto("ORGANISMO_FIN.DES", descripcion, 100, false);
+        FormatoDbf.texto("ORGANISMO_FIN.SIGLA", sigla, 15, false);
+    }
 }

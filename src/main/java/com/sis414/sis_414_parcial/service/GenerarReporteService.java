@@ -29,12 +29,13 @@ public class GenerarReporteService {
     @Transactional(readOnly = true)
     public ReporteGeneradoDto generar(ReporteGenerarRequest r) {
         LocalDate fecha = calculoService.fecha(r.dia(), r.mes(), r.ano());
-        BigDecimal ufv = r.ufv() == null ? BigDecimal.ONE : r.ufv();
+        BigDecimal ufv = calculoService.indice(fecha);
 
         List<FilaReporteDto> filas = new ArrayList<>();
         BigDecimal tCosto = BigDecimal.ZERO, tActual = BigDecimal.ZERO, tDep = BigDecimal.ZERO, tNeto = BigDecimal.ZERO;
 
         for (ActivoFijo a : activoRepository.findAll()) {
+            if (!Integer.valueOf(1).equals(a.getApiEstado())) continue;
             if (!ok(r.unidadId(), a.getUnidad() == null ? null : a.getUnidad().getId())) continue;
             if (!ok(r.grupoId(), a.getGrupo() == null ? null : a.getGrupo().getId())) continue;
             if (!ok(r.auxiliarId(), a.getAuxiliar() == null ? null : a.getAuxiliar().getId())) continue;
@@ -44,7 +45,10 @@ public class GenerarReporteService {
             if (r.anoInicial() != null && (a.getAno() == null || a.getAno() < r.anoInicial())) continue;
             if (r.anoFinal() != null && (a.getAno() == null || a.getAno() > r.anoFinal())) continue;
 
-            CalculoActivoDto c = calculoService.calcular(a, fecha, ufv, ufv);
+            var motivo = calculoService.impedimento(a, fecha);
+            if (motivo != null) throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.CONFLICT, motivo);
+            CalculoActivoDto c = calculoService.calcular(a, fecha);
             filas.add(new FilaReporteDto(a.getId(), a.getCodigo(), a.getDescrip(),
                     a.getGrupo() == null ? null : a.getGrupo().getNombre(),
                     a.getAuxiliar() == null ? null : a.getAuxiliar().getNomAux(),

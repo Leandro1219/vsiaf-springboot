@@ -37,4 +37,12 @@ public class Config {
 
     public UnidadAdmin getUnidad() { return unidad; }
     public void setUnidad(UnidadAdmin unidad) { this.unidad = unidad; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.texto("CONFIG.DESCENT", descEnt, 120, false);
+        FormatoDbf.texto("CONFIG.DESCUNI", descUni, 120, false);
+        FormatoDbf.texto("CONFIG.USUARIO", usuario, 10, false);
+    }
 }

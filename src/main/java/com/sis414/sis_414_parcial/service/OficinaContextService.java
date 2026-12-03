@@ -3,6 +3,8 @@ package com.sis414.sis_414_parcial.service;
 import com.sis414.sis_414_parcial.entity.Oficina;
 import com.sis414.sis_414_parcial.entity.UnidadAdmin;
 import com.sis414.sis_414_parcial.repository.UnidadAdminRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -14,12 +16,13 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * ENTIDAD C(4) y UNIDAD C(5) se obtienen del contexto (config.dbf), sin pedir
+ * ENTIDAD C(4) y UNIDAD C(5) se obtienen de la configuracion del backend, sin pedir
  * IDs internos en la ventana. UNIDAD="" es un valor valido y NO exige que
  * exista un registro artificial en UNIDADADMIN.
  */
 @Service
 public class OficinaContextService {
+    private static final Logger log = LoggerFactory.getLogger(OficinaContextService.class);
     private final UnidadAdminRepository unidades;
     private final JdbcTemplate jdbc;
     private final String entidadCodigo;
@@ -27,9 +30,9 @@ public class OficinaContextService {
     private final String usuarioPrueba;
 
     public OficinaContextService(UnidadAdminRepository unidades, JdbcTemplate jdbc,
-            @Value("${vsiaf.entidad.codigo:10}") String entidadCodigo,
-            @Value("${vsiaf.unidad.codigo:}") String unidadCodigo,
-            @Value("${vsiaf.usuario:demo}") String usuarioPrueba) {
+            @Value("${vsiaf.entidad.codigo}") String entidadCodigo,
+            @Value("${vsiaf.unidad.codigo}") String unidadCodigo,
+            @Value("${vsiaf.usuario}") String usuarioPrueba) {
         this.unidades = unidades;
         this.jdbc = jdbc;
         this.entidadCodigo = entidadCodigo.strip();
@@ -41,6 +44,7 @@ public class OficinaContextService {
             throw new IllegalArgumentException("UNIDAD no puede superar 5 caracteres");
         if (this.usuarioPrueba.isBlank() || this.usuarioPrueba.length() > 8)
             throw new IllegalArgumentException("USUAR debe contener entre 1 y 8 caracteres");
+        log.info("Contexto OFICINA: ENTIDAD={}, UNIDAD='{}'", this.entidadCodigo, this.unidadCodigo);
     }
 
     public String entidadCodigo() { return entidadCodigo; }

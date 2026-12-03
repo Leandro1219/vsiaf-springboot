@@ -48,7 +48,7 @@ public class AuxiliarController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Auxiliar - Eliminar")
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    public void delete(@PathVariable Long id, @RequestParam Long grupoId) {
+        service.delete(id, grupoId);
     }
 }

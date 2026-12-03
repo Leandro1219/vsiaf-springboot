@@ -126,22 +126,24 @@ class FlujoAltaOficinaResponsableTest {
     }
 
     @Test
-    void nuevoResponsableSigueUsandoElFlujoPrevio() {
+    void altaAsignaCodigoPorOficinaIndependienteDelId() {
         ResponsableRepository responsables = mock(ResponsableRepository.class);
         DepartamentoRepository departamentos = mock(DepartamentoRepository.class);
         OficinaRepository oficinas = mock(OficinaRepository.class);
         Departamento d = new Departamento(); d.setId(8L); d.setDescripcion("Potosí");
         Oficina o = new Oficina(); o.setId(4L);
         when(departamentos.findById(8L)).thenReturn(Optional.of(d));
-        when(oficinas.findById(4L)).thenReturn(Optional.of(o));
+        when(oficinas.bloquearParaAltaResponsable(4L)).thenReturn(Optional.of(o));
         when(responsables.saveAndFlush(any(Responsable.class))).thenAnswer(inv -> {
             Responsable r = inv.getArgument(0); r.setId(90L); return r;
         });
-        when(responsables.save(any(Responsable.class))).thenAnswer(inv -> inv.getArgument(0));
-        ResponsableDto out = new ResponsableService(responsables, departamentos, oficinas)
+        when(responsables.mayorCodigoEnOficina(4L)).thenReturn(12);
+        ResponsableDto out = new ResponsableService(responsables, departamentos, oficinas, contextoMock(null))
                 .create(new NuevoResponsableRequest("PEDRO", "ENCARGADO", "Prueba", "12345678", 4L, 8L, "demo"));
-        assertEquals(90, out.codResp());
-        assertEquals(0, out.apiEstado()); // No se modifica logica de Responsables
+        assertEquals(90L, out.id());
+        assertEquals(13, out.codResp());
+        assertEquals(3, out.apiEstado());
+        assertEquals(8L, out.departamentoExpId());
     }
 
     @Test
@@ -150,7 +152,7 @@ class FlujoAltaOficinaResponsableTest {
         DepartamentoRepository d = mock(DepartamentoRepository.class);
         OficinaRepository o = mock(OficinaRepository.class);
         ResponseStatusException ex = assertThrows(ResponseStatusException.class, () ->
-                new ResponsableService(r, d, o).create(
+                new ResponsableService(r, d, o, contextoMock(null)).create(
                         new NuevoResponsableRequest("PERSONA", "CARGO", "", "123", 1L, 1L, "demo")));
         assertEquals(HttpStatus.BAD_REQUEST, ex.getStatusCode());
     }
@@ -166,7 +168,7 @@ class FlujoAltaOficinaResponsableTest {
         when(responsables.findById(7L)).thenReturn(Optional.of(r));
         when(departamentos.findById(2L)).thenReturn(Optional.of(d));
         when(responsables.save(any(Responsable.class))).thenAnswer(inv -> inv.getArgument(0));
-        ResponsableDto salida = new ResponsableService(responsables, departamentos, oficinas)
+        ResponsableDto salida = new ResponsableService(responsables, departamentos, oficinas, contextoMock(null))
                 .update(7L, new ModificarResponsableRequest("LUCIA", "JEFA", "Nueva", "87654321", 2L, null));
         assertEquals(300, salida.codResp());
         assertEquals(1, salida.apiEstado());
@@ -182,7 +184,7 @@ class FlujoAltaOficinaResponsableTest {
         OficinaRepository oficinas = mock(OficinaRepository.class);
         Departamento noValido = new Departamento(); noValido.setDescripcion("Otro país");
         when(departamentos.findById(50L)).thenReturn(Optional.of(noValido));
-        ResponsableService service = new ResponsableService(responsables, departamentos, oficinas);
+        ResponsableService service = new ResponsableService(responsables, departamentos, oficinas, contextoMock(null));
         ResponseStatusException e = assertThrows(ResponseStatusException.class, () -> service.create(
                 new NuevoResponsableRequest("PERSONA", "CARGO", "", "12345678", 1L, 50L, "demo")));
         assertEquals(HttpStatus.BAD_REQUEST, e.getStatusCode());

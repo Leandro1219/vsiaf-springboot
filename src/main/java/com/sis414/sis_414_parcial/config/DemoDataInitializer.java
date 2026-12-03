@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** En modo demo crea SOLO una oficina ficticia, nunca una unidad ficticia. */
 @Component
-@Profile("demo")
+@Profile("demo & !prod")
 public class DemoDataInitializer implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(DemoDataInitializer.class);
     private static final String NOMBRE = "OFICINA DEMO DE EVALUACION";

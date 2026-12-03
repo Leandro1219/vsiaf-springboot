@@ -23,4 +23,11 @@ public class Estado {
 
     public String getNomEstado() { return nomEstado; }
     public void setNomEstado(String nomEstado) { this.nomEstado = nomEstado; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("ESTADO.CODESTADO", codEstado, 2, 0);
+        FormatoDbf.texto("ESTADO.NOMESTADO", nomEstado, 10, false);
+    }
 }

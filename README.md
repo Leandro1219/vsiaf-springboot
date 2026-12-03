@@ -2,9 +2,11 @@
 
 Java 21 · Spring Boot 3.4.1 · PostgreSQL · Swagger UI · Gradle
 
-**Primero leer [`GUIA_CORRECCIONES_OFICINAS_DBF.md`](GUIA_CORRECCIONES_OFICINAS_DBF.md).**
+**Versión preparada para Angular: leer primero [`GUIA_BACKEND_ANGULAR.md`](GUIA_BACKEND_ANGULAR.md).**
 
-Esta versión ajusta el módulo **Oficina** a los ocho campos de `OFICINA.DBF`, con contexto institucional **Ministerio de Relaciones Exteriores, ENTIDAD=10, UNIDAD=""**. Nuevo pide únicamente nombre y observación. El identificador visible es `codOfic`, no el `id` técnico de PostgreSQL.
+Las guías anteriores documentan el contexto de la evaluación previa.
+
+Esta versión ajusta el módulo **Oficina** a los ocho campos de `OFICINA.DBF`, con contexto institucional configurable exclusivamente en el backend (por defecto **Ministerio de Relaciones Exteriores, ENTIDAD=10, UNIDAD=""**). Nuevo pide únicamente nombre y observación. El identificador visible es `codOfic`, no el `id` técnico de PostgreSQL.
 
 **Si ya existe la tabla `oficina` de una versión anterior:** ejecutar antes el script `sql/03_migracion_oficina_unidad_opcional.sql` en una base PostgreSQL del proyecto respaldada. No hay que crear unidades artificiales ni habilitar el perfil `demo`.
 

@@ -55,4 +55,14 @@ public class Auxiliar {
 
     public Grupo getGrupo() { return grupo; }
     public void setGrupo(Grupo grupo) { this.grupo = grupo; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("AUXILIAR.CODAUX", codAux, 3, 0);
+        FormatoDbf.texto("AUXILIAR.NOMAUX", nomAux, 50, true);
+        FormatoDbf.texto("AUXILIAR.OBSERV", observ, 0, true);
+        FormatoDbf.fecha("AUXILIAR.FEULT", feult);
+        FormatoDbf.texto("AUXILIAR.USUAR", usuar, 8, true);
+    }
 }

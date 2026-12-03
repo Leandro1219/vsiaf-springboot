@@ -56,4 +56,15 @@ public class Grupo {
 
     public String getUsuar() { return usuar; }
     public void setUsuar(String usuar) { this.usuar = usuar; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("CODCONT.CODCONT", codCont, 2, 0);
+        FormatoDbf.texto("CODCONT.NOMBRE", nombre, 50, false);
+        FormatoDbf.numero("CODCONT.VIDAUTIL", vidaUtil, 4, 0);
+        FormatoDbf.texto("CODCONT.OBSERV", observ, 0, false);
+        FormatoDbf.fecha("CODCONT.FEULT", feult);
+        FormatoDbf.texto("CODCONT.USUAR", usuar, 8, false);
+    }
 }

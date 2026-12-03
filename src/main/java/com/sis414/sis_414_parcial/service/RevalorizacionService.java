@@ -4,7 +4,6 @@ import com.sis414.sis_414_parcial.dto.RevalorizacionDto;
 import com.sis414.sis_414_parcial.entity.Revalorizacion;
 import com.sis414.sis_414_parcial.repository.ActivoFijoRepository;
 import com.sis414.sis_414_parcial.repository.RevalorizacionRepository;
-import com.sis414.sis_414_parcial.repository.UnidadAdminRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,12 +16,10 @@ public class RevalorizacionService {
 
     private final RevalorizacionRepository repository;
     private final ActivoFijoRepository activoFijoRepository;
-    private final UnidadAdminRepository unidadAdminRepository;
 
-    public RevalorizacionService(RevalorizacionRepository repository, ActivoFijoRepository activoFijoRepository, UnidadAdminRepository unidadAdminRepository) {
+    public RevalorizacionService(RevalorizacionRepository repository, ActivoFijoRepository activoFijoRepository) {
         this.repository = repository;
         this.activoFijoRepository = activoFijoRepository;
-        this.unidadAdminRepository = unidadAdminRepository;
     }
 
     @Transactional(readOnly = true)
@@ -87,7 +84,15 @@ public class RevalorizacionService {
     }
 
     private void apply(RevalorizacionDto dto, Revalorizacion e) {
-        e.setCodigo(dto.codigo());
+        var referencia = dto.activoId() != null ? activoFijoRepository.findById(dto.activoId())
+                : activoFijoRepository.findByUnidadIdAndCodigo(dto.unidadId(), dto.codigo());
+        var bien = referencia.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Bien no encontrado"));
+        if ((dto.codigo() != null && !dto.codigo().strip().equals(bien.getCodigo())) ||
+                (dto.unidadId() != null && !dto.unidadId().equals(bien.getUnidad().getId())))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La unidad y el código deben corresponder al bien");
+        if (!Integer.valueOf(1).equals(bien.getApiEstado()))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El bien debe estar aprobado para su revalorización");
+        e.setCodigo(bien.getCodigo());
         e.setCosto(dto.costo());
         e.setDepacuAnt(dto.depacuAnt());
         e.setDiaReval(dto.diaReval());
@@ -106,7 +111,7 @@ public class RevalorizacionService {
         e.setDepGestion(dto.depGestion());
         e.setFecMod(dto.fecMod());
         e.setUsuMod(dto.usuMod());
-        e.setUnidad(dto.unidadId() == null ? null : unidadAdminRepository.getReferenceById(dto.unidadId()));
-        e.setActivo(dto.activoId() == null ? null : activoFijoRepository.getReferenceById(dto.activoId()));
+        e.setUnidad(bien.getUnidad());
+        e.setActivo(bien);
     }
 }

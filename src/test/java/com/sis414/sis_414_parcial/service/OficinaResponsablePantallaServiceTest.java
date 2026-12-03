@@ -23,7 +23,7 @@ class OficinaResponsablePantallaServiceTest {
     private OficinaService oficinaService = mock(OficinaService.class);
 
     private OficinaResponsablePantallaService servicio() {
-        return new OficinaResponsablePantallaService(oficinas, responsables, activos, oficinaService);
+        return new OficinaResponsablePantallaService(oficinas, responsables, activos, oficinaService, mock(OficinaContextService.class));
     }
 
     private Oficina oficina(Long id, int estado) {
@@ -72,9 +72,9 @@ class OficinaResponsablePantallaServiceTest {
         Oficina oficina = new Oficina(); oficina.setId(4L); oficina.setApiEstado(3);
         Responsable responsable = new Responsable(); responsable.setId(10L);
         responsable.setApiEstado(0); responsable.setOficina(oficina);
-        when(responsables.findById(10L)).thenReturn(Optional.of(responsable));
+        when(responsables.bloquear(10L)).thenReturn(Optional.of(responsable));
         when(responsables.save(any(Responsable.class))).thenAnswer(inv -> inv.getArgument(0));
-        var out = servicio().cambiarEstadoResponsable(10L, 1);
+        var out = servicio().cambiarEstadoResponsable(10L, null, 1);
         assertEquals("ACTIVO", out.estado());
         assertEquals(3, oficina.getApiEstado());
         verify(oficinas, never()).save(any(Oficina.class));

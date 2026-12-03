@@ -6,9 +6,9 @@ import java.util.Set;
 
 /** Solo se ofrecen valores presentes en el selector Expedido de VSIAF. */
 final class DepartamentosBolivia {
-    private static final Set<String> NUEVE = Set.of(
+    private static final Set<String> VALIDOS = Set.of(
             "LA PAZ", "COCHABAMBA", "SANTA CRUZ", "ORURO", "POTOSI",
-            "CHUQUISACA", "TARIJA", "BENI", "PANDO");
+            "CHUQUISACA", "TARIJA", "BENI", "PANDO", "OTROS");
 
     private DepartamentosBolivia() {}
 
@@ -16,6 +16,6 @@ final class DepartamentosBolivia {
         if (descripcion == null) return false;
         String base = Normalizer.normalize(descripcion.trim().toUpperCase(Locale.ROOT), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");
-        return NUEVE.contains(base);
+        return VALIDOS.contains(base);
     }
 }

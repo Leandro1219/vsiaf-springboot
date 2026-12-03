@@ -72,4 +72,17 @@ public class Responsable {
 
     public Departamento getDepartamentoExp() { return departamentoExp; }
     public void setDepartamentoExp(Departamento departamentoExp) { this.departamentoExp = departamentoExp; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("RESP.CODRESP", codResp, 5, 0);
+        FormatoDbf.texto("RESP.NOMRESP", nomResp, 35, false);
+        FormatoDbf.texto("RESP.CARGO", cargo, 35, false);
+        FormatoDbf.texto("RESP.OBSERV", observ, 0, false);
+        FormatoDbf.texto("RESP.CI", ci, 20, false);
+        FormatoDbf.fecha("RESP.FEULT", feult);
+        FormatoDbf.texto("RESP.USUAR", usuar, 8, false);
+        FormatoDbf.numero("RESP.API_ESTADO", apiEstado, 1, 0);
+    }
 }

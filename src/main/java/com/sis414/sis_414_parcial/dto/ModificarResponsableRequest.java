@@ -8,7 +8,7 @@ public record ModificarResponsableRequest(
         @Schema(description = "Nombre actualizado", example = "JUAN PEREZ") String nomResp,
         @Schema(description = "Cargo actualizado", example = "RESPONSABLE DE ALMACÉN") String cargo,
         @Schema(description = "Observación", example = "Actualización de cargo") String observ,
-        @Schema(description = "CI: entre 8 y 20 dígitos", example = "12345678") String ci,
+        @Schema(description = "CI: entre 6 y 20 dígitos", example = "12345678") String ci,
         @Schema(description = "Departamento de expedición válido", example = "1") Long departamentoExpId,
         @Schema(description = "Usuario de prueba opcional", example = "demo") String usuar
 ) {}

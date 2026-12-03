@@ -42,4 +42,13 @@ public class UnidadAdmin {
 
     public Entidad getEntidad() { return entidad; }
     public void setEntidad(Entidad entidad) { this.entidad = entidad; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.texto("UNIDADADMIN.UNIDAD", unidad, 5, false);
+        FormatoDbf.texto("UNIDADADMIN.DESCRIP", descrip, 120, false);
+        FormatoDbf.texto("UNIDADADMIN.CIUDAD", ciudad, 20, false);
+        FormatoDbf.numero("UNIDADADMIN.ESTADOUNI", estadoUni, 1, 0);
+    }
 }

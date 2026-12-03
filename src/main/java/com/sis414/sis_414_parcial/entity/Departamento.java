@@ -29,4 +29,12 @@ public class Departamento {
 
     public String getSigla() { return sigla; }
     public void setSigla(String sigla) { this.sigla = sigla; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("CLA_DEPTS.CODIGO", codigo, 2, 0);
+        FormatoDbf.texto("CLA_DEPTS.DESC", descripcion, 15, false);
+        FormatoDbf.texto("CLA_DEPTS.SIGLA", sigla, 10, false);
+    }
 }

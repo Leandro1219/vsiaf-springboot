@@ -16,7 +16,7 @@ public class DepartamentoController {
     public DepartamentoController(DepartamentoService service) { this.service = service; }
 
     @GetMapping
-    @Operation(summary = "EXPEDIDO - Mostrar los nueve departamentos (GET)",
+    @Operation(summary = "EXPEDIDO - Mostrar las diez opciones (GET)",
             description = "Consulta de los departamentos disponibles para seleccionar Expedido de un responsable. No crea ni edita departamentos.")
     public List<DepartamentoDto> findAll() { return service.findAll(); }
 

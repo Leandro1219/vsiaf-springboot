@@ -23,4 +23,11 @@ public class Mes {
 
     public String getNomMes() { return nomMes; }
     public void setNomMes(String nomMes) { this.nomMes = nomMes; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("MES.MES", mes, 2, 0);
+        FormatoDbf.texto("MES.NOMMES", nomMes, 10, false);
+    }
 }

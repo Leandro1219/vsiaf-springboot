@@ -21,7 +21,7 @@ public class GrupoService {
 
     @Transactional(readOnly = true)
     public List<GrupoDto> findAll() {
-        return repository.findAll().stream().map(this::toDto).toList();
+        return repository.findAll(org.springframework.data.domain.Sort.by("codCont", "id")).stream().map(this::toDto).toList();
     }
 
     @Transactional(readOnly = true)

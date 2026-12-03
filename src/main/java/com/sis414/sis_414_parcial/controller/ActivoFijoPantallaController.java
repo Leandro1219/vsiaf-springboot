@@ -29,7 +29,7 @@ public class ActivoFijoPantallaController {
 
     @GetMapping("/{id}/ficha")
     @Operation(summary = "Pantalla ACTIVOS FIJOS (ficha completa con CALCULADOS A)",
-            description = "Sin dia/mes/ano usa la fecha de hoy. ufvIncorporacion = INDICE UFV; ufvCalculo = UFV de CALCULADOS A.")
+            description = "Los importes sin valoración verificada se devuelven como null. Los parámetros históricos no sustituyen el catálogo.")
     public ActivoFijoFichaDto ficha(@PathVariable Long id,
                                     @RequestParam(required = false) Integer dia,
                                     @RequestParam(required = false) Integer mes,
@@ -37,6 +37,14 @@ public class ActivoFijoPantallaController {
                                     @RequestParam(required = false) BigDecimal ufvIncorporacion,
                                     @RequestParam(required = false) BigDecimal ufvCalculo) {
         return service.ficha(id, dia, mes, ano, ufvIncorporacion, ufvCalculo);
+    }
+
+    public record IndiceDiario(java.time.LocalDate fecha, BigDecimal indice) {}
+
+    @GetMapping("/ufv")
+    @Operation(summary = "Índice de la instalación por fecha. Null indica ausencia o ambigüedad.")
+    public IndiceDiario indice(@RequestParam java.time.LocalDate fecha) {
+        return new IndiceDiario(fecha, calculoService.indice(fecha));
     }
 
     @GetMapping("/hoy")

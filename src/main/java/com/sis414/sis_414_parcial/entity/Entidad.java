@@ -67,4 +67,18 @@ public class Entidad {
 
     public EstructuraEntidad getEstructura() { return estructura; }
     public void setEstructura(EstructuraEntidad estructura) { this.estructura = estructura; }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void validarFormatoDbf() {
+        FormatoDbf.numero("ENTIDADES.GESTION", gestion, 4, 0);
+        FormatoDbf.texto("ENTIDADES.ENTIDAD", codigo, 4, false);
+        FormatoDbf.texto("ENTIDADES.DESC_ENT", descEnt, 110, false);
+        FormatoDbf.texto("ENTIDADES.SIGLA_ENT", siglaEnt, 15, false);
+        FormatoDbf.numero("ENTIDADES.SECTOR_ENT", sectorEnt, 1, 0);
+        FormatoDbf.numero("ENTIDADES.SUBSEC_ENT", subsecEnt, 1, 0);
+        FormatoDbf.numero("ENTIDADES.AREA_ENT", areaEnt, 1, 0);
+        FormatoDbf.numero("ENTIDADES.SUBAREAENT", subareaEnt, 1, 0);
+        FormatoDbf.numero("ENTIDADES.NIVEL_INST", nivelInst, 1, 0);
+    }
 }

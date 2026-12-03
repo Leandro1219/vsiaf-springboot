@@ -35,7 +35,7 @@ public class OficinaController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "OFICINA - Nuevo + Guardar (POST)",
-            description = "La ventana pide solo NOMOFIC y OBSERV; ENTIDAD=10, UNIDAD del contexto, "
+            description = "La ventana pide solo NOMOFIC y OBSERV; ENTIDAD y UNIDAD configuradas en el backend, "
                     + "CODOFIC automatico y API_ESTADO=3 INACTIVO. No crea unidades ficticias.")
     @ApiResponses({@ApiResponse(responseCode = "201", description = "Oficina creada"),
             @ApiResponse(responseCode = "400", description = "Nombre vacio o de mas de 65 caracteres"),

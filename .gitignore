@@ -7,5 +7,37 @@ out/
 # Credenciales y configuraciones personales (nunca versionar)
 .env
 .env.*
+!.env.example
 **/application-local.properties
 *.log
+
+# Material privado y productos locales
+.env
+.env.*
+!.env.example
+*.dump
+*.backup
+*.dbf
+*.DBF
+*.fpt
+*.FPT
+*.cdx
+*.CDX
+*.exe
+*.zip
+*.7z
+*.log
+*.pfx
+*.pem
+*.key
+*.clave
+*.bcrypt
+privado_pre_render_*/
+capturas/
+
+# Respaldos y credenciales locales de Windows/PostgreSQL
+*.clixml
+*.p12
+*.pgpass
+pgpass.conf
+*.tar.gz
